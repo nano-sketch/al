@@ -1,0 +1,2358 @@
+(function() if gethui():FindFirstChild('AlwaysLoseHub') then gethui():FindFirstChild('AlwaysLoseHub'):Destroy() end end)()
+local ts = game:GetService('TweenService')
+local AlwaysLose = {}
+local ALTabFrames = {}
+local ALTabButtons = {}
+function AlwaysLose:ALWindow()
+    local ALTabs = {}
+    local AlwaysLoseHub = Instance.new("ScreenGui")
+    local MainFrame = Instance.new("Frame")
+    local UICorner = Instance.new("UICorner")
+    local TabButtons = Instance.new("ScrollingFrame")
+    local UIListLayout = Instance.new("UIListLayout")
+    local UIPadding = Instance.new("UIPadding")
+    local UIStroke_3 = Instance.new("UIStroke")
+    local Seperator = Instance.new("Frame")
+    local T_Page = Instance.new("TextLabel")
+    local Seperator_2 = Instance.new("Frame")
+    local CloseGui = Instance.new("TextButton")
+    local UICorner_4 = Instance.new("UICorner")
+    local HideGui = Instance.new("TextButton")
+    local UICorner_5 = Instance.new("UICorner")
+    local ImageLabel_3 = Instance.new("ImageLabel")
+    local UICorner_6 = Instance.new("UICorner")
+    local UIStroke_4 = Instance.new("UIStroke")
+    local UserName = Instance.new("TextLabel")
+    local UserName_2 = Instance.new("TextLabel")
+    local Seperator_4 = Instance.new("Frame")
+    local TextNotf = Instance.new("Folder")
+    local tntf = Instance.new("Frame")
+    local UIListLayoutx = Instance.new("UIListLayout")
+    local UIPaddingx = Instance.new("UIPadding")
+    local WelcomeFrame = Instance.new("Frame")
+    local WelcomeCard = Instance.new("Frame")
+    local WelcomeUICorner = Instance.new("UICorner")
+    local WelcomeStroke = Instance.new("UIStroke")
+    local WelcomeTitle = Instance.new("TextLabel")
+    local WelcomeSubtitle = Instance.new("TextLabel")
+    AlwaysLoseHub.Name = "AlwaysLoseHub"
+    AlwaysLoseHub.Parent = gethui()
+    AlwaysLoseHub.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    AlwaysLoseHub.ScreenInsets = Enum.ScreenInsets.None
+    AlwaysLoseHub.ResetOnSpawn = false
+    AlwaysLoseHub.IgnoreGuiInset = true
+    MainFrame.Name = "MainFrame"
+    MainFrame.Parent = AlwaysLoseHub
+    MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+    MainFrame.BackgroundColor3 = Color3.fromRGB(21, 21, 21)
+    MainFrame.BackgroundTransparency = 0.060
+    MainFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    MainFrame.BorderSizePixel = 0
+    MainFrame.ClipsDescendants = true
+    MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+    MainFrame.Size = UDim2.new(0, 531, 0, 296)
+    UICorner.CornerRadius = UDim.new(0, 6)
+    UICorner.Parent = MainFrame
+    TabButtons.Name = "TabButtons"
+    TabButtons.Parent = MainFrame
+    TabButtons.Active = true
+    TabButtons.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    TabButtons.BackgroundTransparency = 1.000
+    TabButtons.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    TabButtons.BorderSizePixel = 0
+    TabButtons.Position = UDim2.new(0, 0, 0.104516417, 0)
+    TabButtons.Size = UDim2.new(0, 166, 0, 263)
+    TabButtons.ScrollBarThickness = 0
+    UIListLayout.Parent = TabButtons
+    UIListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+    UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    UIListLayout.Padding = UDim.new(0, 10)
+    UIPadding.Parent = TabButtons
+    UIPadding.PaddingTop = UDim.new(0, 8)
+    UIStroke_3.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    UIStroke_3.Color = Color3.fromRGB(39, 39, 39)
+    UIStroke_3.Parent = MainFrame
+    Seperator.Name = "Seperator"
+    Seperator.Parent = MainFrame
+    Seperator.BackgroundColor3 = Color3.fromRGB(39, 39, 39)
+    Seperator.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    Seperator.BorderSizePixel = 0
+    Seperator.Position = UDim2.new(0, 0, 0.10113804, 0)
+    Seperator.Size = UDim2.new(0, 531, 0, 1)
+    T_Page.Name = "T_Page"
+    T_Page.Parent = MainFrame
+    T_Page.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    T_Page.BackgroundTransparency = 1.000
+    T_Page.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    T_Page.BorderSizePixel = 0
+    T_Page.Position = UDim2.new(0.0189328529, 0, -2.06199857e-07, 0)
+    T_Page.Size = UDim2.new(0, 248, 0, 30)
+    T_Page.Font = Enum.Font.GothamMedium
+    T_Page.Text = "always<font color=\"#FF005D\">lose</font>"
+    T_Page.RichText = true
+    T_Page.TextColor3 = Color3.fromRGB(255, 255, 255)
+    T_Page.TextSize = 13.000
+    T_Page.TextXAlignment = Enum.TextXAlignment.Left
+    Seperator_2.Name = "Seperator"
+    Seperator_2.Parent = MainFrame
+    Seperator_2.BackgroundColor3 = Color3.fromRGB(39, 39, 39)
+    Seperator_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    Seperator_2.BorderSizePixel = 0
+    Seperator_2.Position = UDim2.new(0.311285973, 0, 0.104516417, 0)
+    Seperator_2.Size = UDim2.new(0, 1, 0, 264)
+    local scon = game:GetService('UserInputService').InputBegan:Connect(function(input, gameProcessed)
+        if (not gameProcessed) then
+            if input.KeyCode == Enum.KeyCode.L then
+                MainFrame.Visible = not MainFrame.Visible
+            end 
+        end
+    end)
+    CloseGui.Name = "CloseGui"
+    CloseGui.Parent = MainFrame
+    CloseGui.BackgroundColor3 = Color3.fromRGB(235, 77, 77)
+    CloseGui.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    CloseGui.BorderSizePixel = 0
+    CloseGui.Position = UDim2.new(0.959999979, 0, 0.0304000005, 0)
+    CloseGui.Size = UDim2.new(0, 11, 0, 11)
+    CloseGui.Font = Enum.Font.SourceSans
+    CloseGui.Text = ""
+    CloseGui.TextColor3 = Color3.fromRGB(0, 0, 0)
+    CloseGui.TextSize = 14.000
+    CloseGui.AutoButtonColor = false
+    CloseGui.MouseButton1Click:Connect(function()
+        AlwaysLoseHub:Destroy()
+        scon:Disconnect()
+    end)
+    UICorner_4.CornerRadius = UDim.new(111, 22)
+    UICorner_4.Parent = CloseGui
+    HideGui.Name = "HideGui"
+    HideGui.Parent = MainFrame
+    HideGui.BackgroundColor3 = Color3.fromRGB(235, 200, 72)
+    HideGui.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    HideGui.BorderSizePixel = 0
+    HideGui.Position = UDim2.new(0.920000017, 0, 0.0304000005, 0)
+    HideGui.Size = UDim2.new(0, 11, 0, 11)
+    HideGui.Font = Enum.Font.SourceSans
+    HideGui.Text = ""
+    HideGui.TextColor3 = Color3.fromRGB(0, 0, 0)
+    HideGui.TextSize = 14.000
+    HideGui.AutoButtonColor = false
+    HideGui.MouseButton1Click:Connect(function()
+        MainFrame.Visible = false
+    end)
+    UICorner_5.CornerRadius = UDim.new(111, 22)
+    UICorner_5.Parent = HideGui
+    ImageLabel_3.Parent = MainFrame
+    ImageLabel_3.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    ImageLabel_3.BackgroundTransparency = 1.000
+    ImageLabel_3.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    ImageLabel_3.BorderSizePixel = 0
+    ImageLabel_3.Position = UDim2.new(0.0199999996, 0, 0.873, 0)
+    ImageLabel_3.Size = UDim2.new(0, 39, 0, 39)
+    ImageLabel_3.Image = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. game.Players.LocalPlayer.UserId .. "&width=420&height=420&format=png"
+    UICorner_6.CornerRadius = UDim.new(1111, 1111)
+    UICorner_6.Parent = ImageLabel_3
+    UIStroke_4.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    UIStroke_4.Color = Color3.fromRGB(39, 39, 39)
+    UIStroke_4.Parent = ImageLabel_3
+
+    -- Make avatar clickable
+    local AvatarButton = Instance.new("TextButton")
+    AvatarButton.Name = "AvatarButton"
+    AvatarButton.Parent = MainFrame
+    AvatarButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    AvatarButton.BackgroundTransparency = 1.000
+    AvatarButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    AvatarButton.BorderSizePixel = 0
+    AvatarButton.Position = UDim2.new(0.0199999996, 0, 0.873, 0)
+    AvatarButton.Size = UDim2.new(0, 39, 0, 39)
+    AvatarButton.Text = ""
+    AvatarButton.AutoButtonColor = false
+
+    -- Profile popup frame
+    local ProfileFrame = Instance.new("Frame")
+    local ProfileCard = Instance.new("Frame")
+    local ProfileUICorner = Instance.new("UICorner")
+    local ProfileStroke = Instance.new("UIStroke")
+    local ProfileTitle = Instance.new("TextLabel")
+    local ProfileSubtitle = Instance.new("TextLabel")
+    local ProfileCloseButton = Instance.new("TextButton")
+    local ProfileCloseUICorner = Instance.new("UICorner")
+    local ProfileAvatar = Instance.new("ImageLabel")
+    local ProfileAvatarUICorner = Instance.new("UICorner")
+    local ProfileAvatarStroke = Instance.new("UIStroke")
+    
+    ProfileFrame.Name = "ProfileFrame"
+    ProfileFrame.Parent = MainFrame
+    ProfileFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    ProfileFrame.BackgroundTransparency = 1.000
+    ProfileFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    ProfileFrame.BorderSizePixel = 0
+    ProfileFrame.Position = UDim2.new(0.31505245, 0, 0.104516417, 0)
+    ProfileFrame.Size = UDim2.new(0, 363, 0, 264)
+    ProfileFrame.Visible = false
+    
+    ProfileCard.Name = "ProfileCard"
+    ProfileCard.Parent = ProfileFrame
+    ProfileCard.AnchorPoint = Vector2.new(0.5, 0.5)
+    ProfileCard.BackgroundColor3 = Color3.fromRGB(110, 110, 115)
+    ProfileCard.BackgroundTransparency = 0.900
+    ProfileCard.BorderSizePixel = 0
+    ProfileCard.Position = UDim2.new(0.5, 0, 0.5, 0)
+    ProfileCard.Size = UDim2.new(0, 349, 0, 251)
+    
+    ProfileUICorner.Parent = ProfileCard
+    
+    ProfileStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    ProfileStroke.Color = Color3.fromRGB(39, 39, 39)
+    ProfileStroke.Parent = ProfileCard
+    
+    ProfileTitle.Name = "ProfileTitle"
+    ProfileTitle.Parent = ProfileCard
+    ProfileTitle.BackgroundTransparency = 1
+    ProfileTitle.Position = UDim2.new(0, 0, 0.4, 0)
+    ProfileTitle.Size = UDim2.new(1, 0, 0.15, 0)
+    ProfileTitle.Font = Enum.Font.GothamBold
+    ProfileTitle.Text = game.Players.LocalPlayer.DisplayName
+    ProfileTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+    ProfileTitle.TextSize = 18
+    ProfileTitle.TextXAlignment = Enum.TextXAlignment.Center
+    
+    ProfileSubtitle.Name = "ProfileSubtitle"
+    ProfileSubtitle.Parent = ProfileCard
+    ProfileSubtitle.BackgroundTransparency = 1
+    ProfileSubtitle.Position = UDim2.new(0, 0, 0.55, 0)
+    ProfileSubtitle.Size = UDim2.new(1, 0, 0.1, 0)
+    ProfileSubtitle.Font = Enum.Font.Gotham
+    ProfileSubtitle.Text = "@" .. game.Players.LocalPlayer.Name
+    ProfileSubtitle.TextColor3 = Color3.fromRGB(167, 167, 167)
+    ProfileSubtitle.TextSize = 13
+    ProfileSubtitle.TextXAlignment = Enum.TextXAlignment.Center
+    
+    ProfileCloseButton.Name = "ProfileCloseButton"
+    ProfileCloseButton.Parent = ProfileCard
+    ProfileCloseButton.BackgroundColor3 = Color3.fromRGB(235, 77, 77)
+    ProfileCloseButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    ProfileCloseButton.BorderSizePixel = 0
+    ProfileCloseButton.Position = UDim2.new(0.95, -11, 0, 5)
+    ProfileCloseButton.Size = UDim2.new(0, 22, 0, 22)
+    ProfileCloseButton.Font = Enum.Font.GothamBold
+    ProfileCloseButton.Text = "×"
+    ProfileCloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    ProfileCloseButton.TextSize = 16
+    ProfileCloseButton.AutoButtonColor = false
+    
+    ProfileCloseUICorner.CornerRadius = UDim.new(0, 4)
+    ProfileCloseUICorner.Parent = ProfileCloseButton
+    
+    ProfileAvatar.Name = "ProfileAvatar"
+    ProfileAvatar.Parent = ProfileCard
+    ProfileAvatar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    ProfileAvatar.BackgroundTransparency = 1.000
+    ProfileAvatar.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    ProfileAvatar.BorderSizePixel = 0
+    ProfileAvatar.Position = UDim2.new(0.5, -35, 0.1, 0)
+    ProfileAvatar.Size = UDim2.new(0, 70, 0, 70)
+    ProfileAvatar.Image = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. game.Players.LocalPlayer.UserId .. "&width=420&height=420&format=png"
+    
+    ProfileAvatarUICorner.CornerRadius = UDim.new(1, 0)
+    ProfileAvatarUICorner.Parent = ProfileAvatar
+    
+    ProfileAvatarStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    ProfileAvatarStroke.Color = Color3.fromRGB(39, 39, 39)
+    ProfileAvatarStroke.Thickness = 2
+    ProfileAvatarStroke.Parent = ProfileAvatar
+
+    AvatarButton.MouseButton1Click:Connect(function()
+        playSound()
+        
+        -- Hide all tab frames and welcome frame
+        for i,v in pairs(ALTabFrames) do
+            v.Visible = false
+        end
+        WelcomeFrame.Visible = false
+        
+        -- Show profile frame
+        ProfileFrame.Visible = true
+        
+        -- Update page title
+        T_Page.Text = "always<font color=\"#FF005D\">lose</font> <font color=\"#363636\">/</font> profile"
+    end)
+    
+    ProfileCloseButton.MouseButton1Click:Connect(function()
+        playSound()
+        
+        ProfileFrame.Visible = false
+        WelcomeFrame.Visible = true
+        T_Page.Text = "always<font color=\"#FF005D\">lose</font>"
+    end)
+    UserName.Name = "UserName"
+    UserName.Parent = MainFrame
+    UserName.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    UserName.BackgroundTransparency = 1.000
+    UserName.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    UserName.BorderSizePixel = 0
+    UserName.Position = UDim2.new(0.0929614902, 0, 0.871, 0)
+    UserName.Size = UDim2.new(0, 166, 0, 19)
+    UserName.Font = Enum.Font.Gotham
+    UserName.Text = game.Players.LocalPlayer.DisplayName
+    UserName.TextColor3 = Color3.fromRGB(255, 255, 255)
+    UserName.TextSize = 14.000
+    UserName.TextXAlignment = Enum.TextXAlignment.Left
+    UserName_2.Name = "UserName"
+    UserName_2.Parent = MainFrame
+    UserName_2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    UserName_2.BackgroundTransparency = 1.000
+    UserName_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    UserName_2.BorderSizePixel = 0
+    UserName_2.Position = UDim2.new(0.0916334689, 0, 0.907, 0)
+    UserName_2.Size = UDim2.new(0, 166, 0, 19)
+    UserName_2.Font = Enum.Font.Gotham
+    UserName_2.Text = "@" .. game.Players.LocalPlayer.Name
+    UserName_2.TextColor3 = Color3.fromRGB(86, 86, 86)
+    UserName_2.TextSize = 14.000
+    UserName_2.TextXAlignment = Enum.TextXAlignment.Left
+    Seperator_4.Name = "Seperator"
+    Seperator_4.Parent = MainFrame
+    Seperator_4.BackgroundColor3 = Color3.fromRGB(39, 39, 39)
+    Seperator_4.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    Seperator_4.BorderSizePixel = 0
+    Seperator_4.Position = UDim2.new(0, 0, 0.859, 0)
+        Seperator_4.Size = UDim2.new(0, 166, 0, 1)
+    TextNotf.Name = "TextNotf"
+    TextNotf.Parent = AlwaysLoseHub
+    tntf.Name = "tntf"
+    tntf.Parent = TextNotf
+    tntf.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    tntf.BackgroundTransparency = 1.000
+    tntf.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    tntf.BorderSizePixel = 0
+    tntf.Size = UDim2.new(0, 350, 1, 0)
+    UIListLayoutx.Parent = tntf
+    UIListLayoutx.SortOrder = Enum.SortOrder.LayoutOrder
+    UIListLayoutx.VerticalAlignment = Enum.VerticalAlignment.Bottom
+    UIPaddingx.Parent = tntf
+    UIPaddingx.PaddingLeft = UDim.new(0, 5)
+    WelcomeFrame.Name = "WelcomeFrame"
+    WelcomeFrame.Parent = MainFrame
+    WelcomeFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    WelcomeFrame.BackgroundTransparency = 1.000
+    WelcomeFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    WelcomeFrame.BorderSizePixel = 0
+    WelcomeFrame.Position = UDim2.new(0.31505245, 0, 0.104516417, 0)
+    WelcomeFrame.Size = UDim2.new(0, 363, 0, 264)
+    WelcomeFrame.Visible = true
+    WelcomeCard.Name = "WelcomeCard"
+    WelcomeCard.Parent = WelcomeFrame
+    WelcomeCard.AnchorPoint = Vector2.new(0.5, 0.5)
+    WelcomeCard.BackgroundColor3 = Color3.fromRGB(110, 110, 115)
+    WelcomeCard.BackgroundTransparency = 0.900
+    WelcomeCard.BorderSizePixel = 0
+    WelcomeCard.Position = UDim2.new(0.5, 0, 0.5, 0)
+    WelcomeCard.Size = UDim2.new(0, 349, 0, 251)
+    WelcomeUICorner.Parent = WelcomeCard
+    WelcomeTitle.Name = "WelcomeTitle"
+    WelcomeTitle.Parent = WelcomeCard
+    WelcomeTitle.BackgroundTransparency = 1
+    WelcomeTitle.Position = UDim2.new(0, 0, 0.25, 0)
+    WelcomeTitle.Size = UDim2.new(1, 0, 0.3, 0)
+    WelcomeTitle.Font = Enum.Font.GothamBold
+    WelcomeTitle.Text = "welcome to always<font color=\"#FF005D\">lose</font>"
+    WelcomeTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+    WelcomeTitle.TextSize = 20
+    WelcomeTitle.TextXAlignment = Enum.TextXAlignment.Center
+    WelcomeTitle.RichText = true
+    WelcomeSubtitle.Name = "WelcomeSubtitle"
+    WelcomeSubtitle.Parent = WelcomeCard
+    WelcomeSubtitle.BackgroundTransparency = 1
+    WelcomeSubtitle.Position = UDim2.new(0, 0, 0.55, 0)
+    WelcomeSubtitle.Size = UDim2.new(1, 0, 0.2, 0)
+    WelcomeSubtitle.Font = Enum.Font.Gotham
+    WelcomeSubtitle.Text = "select a tab above to get started"
+    WelcomeSubtitle.TextColor3 = Color3.fromRGB(167, 167, 167)
+    WelcomeSubtitle.TextSize = 13
+    WelcomeSubtitle.TextXAlignment = Enum.TextXAlignment.Center
+    local function playSound()
+        local sound = Instance.new("Sound")
+        sound.SoundId = "rbxassetid://6176359187"
+        sound.Volume = 0.5
+        sound.Parent = game.CoreGui
+        sound:Play()
+        game:GetService("Debris"):AddItem(sound, 2)
+    end
+    local dragging = false
+    local dragStart = nil
+    local startPos = nil
+    local UserInputService = game:GetService("UserInputService")
+    local dragConnection
+    local releaseConnection
+    MainFrame.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = true
+            dragStart = UserInputService:GetMouseLocation()
+            startPos = MainFrame.Position
+            dragConnection = UserInputService.InputChanged:Connect(function(input)
+                if input.UserInputType == Enum.UserInputType.MouseMovement and dragging then
+                    local currentPos = UserInputService:GetMouseLocation()
+                    local delta = currentPos - dragStart
+                    MainFrame.Position = UDim2.new(
+                        startPos.X.Scale, 
+                        startPos.X.Offset + delta.X, 
+                        startPos.Y.Scale, 
+                        startPos.Y.Offset + delta.Y
+                    )
+                end
+            end)
+            releaseConnection = UserInputService.InputEnded:Connect(function(input)
+                if input.UserInputType == Enum.UserInputType.MouseButton1 then
+                    dragging = false
+                    if dragConnection then
+                        dragConnection:Disconnect()
+                        dragConnection = nil
+                    end
+                    if releaseConnection then
+                        releaseConnection:Disconnect()
+                        releaseConnection = nil
+                    end
+                end
+            end)
+        end
+    end)
+    function ALTabs:TextNotif(Desc, time)
+        task.spawn(function()
+            local CNTFrame = Instance.new("Frame")
+            local content = Instance.new("TextLabel")
+            CNTFrame.Name = "CNTFrame"
+            CNTFrame.Parent = tntf
+            CNTFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            CNTFrame.BackgroundTransparency = 1.000
+            CNTFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            CNTFrame.BorderSizePixel = 0
+            CNTFrame.Size = UDim2.new(0, 345, 0, 15)
+            content.Name = "content"
+            content.Parent = CNTFrame
+            content.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            content.BackgroundTransparency = 1.000
+            content.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            content.Size = UDim2.new(0, 345, 0, 15)
+            content.Font = Enum.Font.Code
+            content.Text = Desc
+            content.TextColor3 = Color3.fromRGB(255, 255, 255)
+            content.TextSize = 15.000
+            content.TextStrokeColor3 = Color3.fromRGB(42, 42, 42)
+            content.TextStrokeTransparency = 0.000
+            content.TextXAlignment = Enum.TextXAlignment.Left
+            content.Position = UDim2.new(-1, 0, 0, 0)
+            content.TextTransparency = 1
+            content.RichText = true
+            ts:Create(content, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Position = UDim2.new(0, 0, 0, 0), TextTransparency = 0}):Play()
+            wait(time)
+            local finish = ts:Create(content, TweenInfo.new(0.4, Enum.EasingStyle.Linear), {Position = UDim2.new(-1, 0, 0, 0), TextTransparency = 1})
+            finish:Play()
+            finish.Completed:Wait()
+            CNTFrame:Destroy()
+        end)
+    end
+    function ALTabs:TabSeperator()
+        local TabSeperator = Instance.new("Frame")
+        TabSeperator.Name = "TabSeperator"
+        TabSeperator.Parent = TabButtons
+        TabSeperator.BackgroundColor3 = Color3.fromRGB(39, 39, 39)
+        TabSeperator.BorderColor3 = Color3.fromRGB(0, 0, 0)
+        TabSeperator.BorderSizePixel = 0
+        TabSeperator.Position = UDim2.new(0.0572289154, 0, 0.341234863, 0)
+        TabSeperator.Size = UDim2.new(0, 147, 0, 1)
+    end
+    function ALTabs:NewTab(TName, TIcon)
+        local ALFun = {}
+        local TabBtnFrame = Instance.new("Frame")
+        local UICorner_2 = Instance.new("UICorner")
+        local UIStroke = Instance.new("UIStroke")
+        local ImageLabel = Instance.new("ImageLabel")
+        local TextButton = Instance.new("TextButton")
+        local TabFrame1 = Instance.new("Frame")
+        local Frame1 = Instance.new("Frame")
+        local UICorner_6 = Instance.new("UICorner")
+        local ScrollingFrame = Instance.new("ScrollingFrame")
+        local UIListLayout_2 = Instance.new("UIListLayout")
+        table.insert(ALTabFrames, TabFrame1)
+        table.insert(ALTabButtons, TextButton)
+        table.insert(ALTabFrames, WelcomeFrame)
+        TabBtnFrame.Name = "TabBtnFrame"
+        TabBtnFrame.Parent = TabButtons
+        TabBtnFrame.BackgroundColor3 = Color3.fromRGB(73, 73, 76)
+        TabBtnFrame.BackgroundTransparency = 1
+        TabBtnFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+        TabBtnFrame.BorderSizePixel = 0
+        TabBtnFrame.Position = UDim2.new(0.0451807231, 0, 0, 0)
+        TabBtnFrame.Size = UDim2.new(0, 151, 0, 34)
+        UICorner_2.Parent = TabBtnFrame
+        UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        UIStroke.Color = Color3.fromRGB(39, 39, 39)
+        UIStroke.Parent = TabBtnFrame
+        UIStroke.Transparency = 1
+        ImageLabel.Parent = TabBtnFrame
+        ImageLabel.AnchorPoint = Vector2.new(0, 0.5)
+        ImageLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        ImageLabel.BackgroundTransparency = 1.000
+        ImageLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+        ImageLabel.BorderSizePixel = 0
+        ImageLabel.Position = UDim2.new(0.0590000004, 0, 0.5, 0)
+        ImageLabel.Size = UDim2.new(0, 21, 0, 21)
+        ImageLabel.Image = TIcon
+        TextButton.Parent = TabBtnFrame
+        TextButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        TextButton.BackgroundTransparency = 1.000
+        TextButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+        TextButton.BorderSizePixel = 0
+        TextButton.Position = UDim2.new(0.250055373, 0, 0, 0)
+        TextButton.Size = UDim2.new(0, 111, 0, 34)
+        TextButton.FontFace = Font.fromId(12187365977)
+        TextButton.Text = TName
+        TextButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+        TextButton.TextSize = 15.000
+        TextButton.TextXAlignment = Enum.TextXAlignment.Left
+        TabFrame1.Name = "TabFrame1"
+        TabFrame1.Parent = MainFrame
+        TabFrame1.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        TabFrame1.BackgroundTransparency = 1.000
+        TabFrame1.BorderColor3 = Color3.fromRGB(0, 0, 0)
+        TabFrame1.BorderSizePixel = 0
+        TabFrame1.Position = UDim2.new(0.31505245, 0, 0.104516417, 0)
+        TabFrame1.Size = UDim2.new(0, 363, 0, 264)
+        TabFrame1.Visible = false
+        Frame1.Name = "Frame1"
+        Frame1.Parent = TabFrame1
+        Frame1.AnchorPoint = Vector2.new(0.5, 0.5)
+        Frame1.BackgroundColor3 = Color3.fromRGB(110, 110, 115)
+        Frame1.BackgroundTransparency = 0.900
+        Frame1.BorderColor3 = Color3.fromRGB(0, 0, 0)
+        Frame1.BorderSizePixel = 0
+        Frame1.Position = UDim2.new(0.5, 0, 0.5, 0)
+        Frame1.Size = UDim2.new(0, 349, 0, 251)
+        UICorner_6.Parent = Frame1
+        ScrollingFrame.Parent = Frame1
+        ScrollingFrame.Active = true
+        ScrollingFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+        ScrollingFrame.BackgroundColor3 = Color3.fromRGB(110, 110, 115)
+        ScrollingFrame.BackgroundTransparency = 1.000
+        ScrollingFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+        ScrollingFrame.BorderSizePixel = 0
+        ScrollingFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+        ScrollingFrame.Size = UDim2.new(0, 343, 0, 245)
+        ScrollingFrame.ScrollBarThickness = 3
+        UIListLayout_2.Parent = ScrollingFrame
+        UIListLayout_2.HorizontalAlignment = Enum.HorizontalAlignment.Center
+        UIListLayout_2.SortOrder = Enum.SortOrder.LayoutOrder
+        UIListLayout_2:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+            ScrollingFrame.CanvasSize = UDim2.new(0, 0, 0, UIListLayout_2.AbsoluteContentSize.Y + 10)
+        end)
+    TextButton.MouseButton1Click:Connect(function()
+        local sound = Instance.new("Sound")
+        sound.SoundId = "rbxassetid://6176359187"
+        sound.Volume = 0.5
+        sound.Parent = game.CoreGui
+        sound:Play()
+        game:GetService("Debris"):AddItem(sound, 2)
+        for i,v in pairs(ALTabFrames) do
+            v.Visible = false
+        end
+        for i,v in pairs(ALTabButtons) do
+            if v ~= TextButton then
+                ts:Create(v.Parent.UIStroke, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Transparency = 1}):Play()
+                ts:Create(v.Parent, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Transparency = 1}):Play()
+            end
+        end
+        WelcomeFrame.Visible = false
+        TabFrame1.Visible = true
+        ts:Create(TextButton.Parent.UIStroke, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Transparency = 0}):Play()
+        ts:Create(TextButton.Parent, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Transparency = 0.9}):Play()
+        T_Page.Text = "always<font color=\"#FF005D\">lose</font> <font color=\"#363636\">/</font> " .. string.lower(TName)
+    end)
+        function ALFun:NewToggle(Name, callback)
+            local value
+            local ToggleFM = Instance.new("Frame")
+            local TextLabel_3 = Instance.new("TextLabel")
+            local TGLFrame = Instance.new("TextButton")
+            local UICorner_9 = Instance.new("UICorner")
+            local Frame = Instance.new("TextButton")
+            local UICorner_10 = Instance.new("UICorner")
+            ToggleFM.Name = "ToggleFM"
+            ToggleFM.Parent = ScrollingFrame
+            ToggleFM.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            ToggleFM.BackgroundTransparency = 1.000
+            ToggleFM.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            ToggleFM.BorderSizePixel = 0
+            ToggleFM.Size = UDim2.new(1, 0, -0.00994035788, 49)
+            TextLabel_3.Parent = ToggleFM
+            TextLabel_3.AnchorPoint = Vector2.new(0, 0.5)
+            TextLabel_3.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            TextLabel_3.BackgroundTransparency = 1.000
+            TextLabel_3.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            TextLabel_3.BorderSizePixel = 0
+            TextLabel_3.Position = UDim2.new(0.0140000004, 0, 0.5, 0)
+            TextLabel_3.Size = UDim2.new(0, 268, 0, 39)
+            TextLabel_3.Font = Enum.Font.Gotham
+            TextLabel_3.Text = Name
+            TextLabel_3.TextColor3 = Color3.fromRGB(167, 167, 167)
+            TextLabel_3.TextSize = 13.000
+            TextLabel_3.TextWrapped = true
+            TextLabel_3.TextXAlignment = Enum.TextXAlignment.Left
+            TGLFrame.Name = "TGLFrame"
+            TGLFrame.Parent = ToggleFM
+            TGLFrame.AnchorPoint = Vector2.new(0, 0.5)
+            TGLFrame.BackgroundColor3 = Color3.fromRGB(113, 113, 113)
+            TGLFrame.BackgroundTransparency = 0.500
+            TGLFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            TGLFrame.BorderSizePixel = 0
+            TGLFrame.Position = UDim2.new(0.828095794, 0, 0.5, 0)
+            TGLFrame.Size = UDim2.new(0, 46, 0, 22)
+            TGLFrame.Text = ''
+            TGLFrame.AutoButtonColor = false
+            UICorner_9.CornerRadius = UDim.new(0.800000012, 0)
+            UICorner_9.Parent = TGLFrame
+            Frame.Parent = TGLFrame
+            Frame.AnchorPoint = Vector2.new(0, 0.5)
+            Frame.BackgroundColor3 = Color3.fromRGB(144, 144, 144)
+            Frame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            Frame.BorderSizePixel = 0
+            Frame.Position = UDim2.new(0, 2, 0.5, 0)
+            Frame.Size = UDim2.new(0, 18, 0, 18)
+            Frame.Text = ''
+            Frame.AutoButtonColor = false
+            UICorner_10.CornerRadius = UDim.new(0.800000012, 0)
+            UICorner_10.Parent = Frame
+        local function onClicked()
+            local sound = Instance.new("Sound")
+            sound.SoundId = "rbxassetid://6176359187"
+            sound.Volume = 0.5
+            sound.Parent = game.CoreGui
+            sound:Play()
+            game:GetService("Debris"):AddItem(sound, 2)
+            value = not value
+            if value then
+                ts:Create(Frame, TweenInfo.new(0.29, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Position = UDim2.new(0.560000002, 0, 0.5, 0), BackgroundColor3 = Color3.fromRGB(235, 235, 235)}):Play()
+                ts:Create(TGLFrame, TweenInfo.new(0.29, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {BackgroundColor3 = Color3.fromRGB(177, 177, 177)}):Play()
+            else
+                ts:Create(Frame, TweenInfo.new(0.29, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Position = UDim2.new(0, 2, 0.5, 0), BackgroundColor3 = Color3.fromRGB(144, 144, 144)}):Play()
+                ts:Create(TGLFrame, TweenInfo.new(0.29, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {BackgroundColor3 = Color3.fromRGB(113, 113, 113)}):Play()
+            end
+            task.spawn(function() callback(value) end)
+        end
+            TGLFrame.MouseButton1Click:Connect(onClicked)
+            Frame.MouseButton1Click:Connect(onClicked)
+        end
+        function ALFun:NewDropdown(Name, options, callback)
+            local DropFM = Instance.new("Frame")
+            local TextLabel = Instance.new("TextLabel")
+            local DrpFrame = Instance.new("ScrollingFrame")
+            local UICorner_7 = Instance.new("UICorner")
+            local UIStroke_4 = Instance.new("UIStroke")
+            local MainDrop = Instance.new("TextButton")
+            local UIListLayout_3 = Instance.new("UIListLayout")
+            local isOpen = false
+            local selectedOption = options[1] or "Select Option"
+            local optionButtons = {}
+            local isClosing = false
+            local lastClickTime = 0
+            DropFM.Name = "DropFM"
+            DropFM.Parent = ScrollingFrame
+            DropFM.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            DropFM.BackgroundTransparency = 1.000
+            DropFM.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            DropFM.BorderSizePixel = 0
+            DropFM.Size = UDim2.new(1, 0, -0.00994035788, 49)
+            TextLabel.Parent = DropFM
+            TextLabel.AnchorPoint = Vector2.new(0, 0.5)
+            TextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            TextLabel.BackgroundTransparency = 1.000
+            TextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            TextLabel.BorderSizePixel = 0
+            TextLabel.Position = UDim2.new(0.0139999166, 0, 0.477277935, 0)
+            TextLabel.Size = UDim2.new(0, 190, 0, 39)
+            TextLabel.Font = Enum.Font.Gotham
+            TextLabel.Text = Name
+            TextLabel.TextColor3 = Color3.fromRGB(167, 167, 167)
+            TextLabel.TextSize = 13.000
+            TextLabel.TextWrapped = true
+            TextLabel.TextXAlignment = Enum.TextXAlignment.Left
+            DrpFrame.Name = "DrpFrame"
+            DrpFrame.Parent = DropFM
+            DrpFrame.AnchorPoint = Vector2.new(0, 0)
+            DrpFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+            DrpFrame.BackgroundTransparency = 0.850
+            DrpFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            DrpFrame.BorderSizePixel = 0
+            DrpFrame.ClipsDescendants = true
+            DrpFrame.Position = UDim2.new(0.568, 0, 0.44, 0)
+            DrpFrame.Size = UDim2.new(0, 134, 0, 32)
+            DrpFrame.ScrollBarThickness = 3
+            DrpFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+            DrpFrame.ZIndex = 1
+            UICorner_7.Parent = DrpFrame
+            UIStroke_4.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+            UIStroke_4.Color = Color3.fromRGB(39, 39, 39)
+            UIStroke_4.Parent = DrpFrame
+            MainDrop.Name = "MainDrop"
+            MainDrop.Parent = DrpFrame
+            MainDrop.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            MainDrop.BackgroundTransparency = 1.000
+            MainDrop.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            MainDrop.BorderSizePixel = 0
+            MainDrop.Position = UDim2.new(0, 0, 0, 0)
+            MainDrop.Size = UDim2.new(1, 0, 0, 32)
+            MainDrop.FontFace = Font.fromId(12187365977)
+            MainDrop.Text = selectedOption
+            MainDrop.TextColor3 = Color3.fromRGB(255, 255, 255)
+            MainDrop.TextSize = 15.000
+            MainDrop.ZIndex = 100
+            MainDrop.LayoutOrder = 0
+            UIListLayout_3.Parent = DrpFrame
+            UIListLayout_3.SortOrder = Enum.SortOrder.LayoutOrder
+            for i, option in ipairs(options) do
+                local optionButton = Instance.new("TextButton")
+                optionButton.Parent = DrpFrame
+                optionButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+                optionButton.BackgroundTransparency = 1.000
+                optionButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+                optionButton.BorderSizePixel = 0
+                optionButton.Size = UDim2.new(1, 0, 0, 32)
+                optionButton.FontFace = Font.fromId(12187365977)
+                optionButton.Text = option
+                optionButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+                optionButton.TextSize = 16.000
+                optionButton.LayoutOrder = i + 1
+                optionButton.Visible = false
+                optionButton.ZIndex = 5
+                optionButton.MouseEnter:Connect(function()
+                    optionButton.BackgroundTransparency = 0.8
+                    optionButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+                end)
+                optionButton.MouseLeave:Connect(function()
+                    optionButton.BackgroundTransparency = 1.000
+                end)
+                optionButton.MouseButton1Click:Connect(function()
+                    local currentTime = tick()
+                    if currentTime - lastClickTime < 0.05 then
+                        return
+                    end
+                    lastClickTime = currentTime
+                    selectedOption = option
+                    MainDrop.Text = selectedOption
+                    optionButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+                    optionButton.BackgroundTransparency = 0.7
+                    isClosing = true
+                    task.spawn(function()
+                        task.wait(0.15)
+                        isOpen = false
+                        for _, btn in pairs(optionButtons) do
+                            btn.Visible = false
+                            btn.BackgroundTransparency = 1.000
+                            btn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+                        end
+                        DrpFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+                        ts:Create(DrpFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.new(0, 134, 0, 32)}):Play()
+                        isClosing = false
+                    end)
+                    if callback then
+                        task.spawn(function() callback(option) end)
+                    end
+                end)
+                table.insert(optionButtons, optionButton)
+            end
+            MainDrop.MouseButton1Click:Connect(function()
+                local sound = Instance.new("Sound")
+                sound.SoundId = "rbxassetid://6176359187"
+                sound.Volume = 0.5
+                sound.Parent = game.CoreGui
+                sound:Play()
+                game:GetService("Debris"):AddItem(sound, 2)
+                isOpen = not isOpen
+                if isOpen then
+                    for _, btn in pairs(optionButtons) do
+                        btn.Visible = true
+                    end
+                    local maxVisibleOptions = 5
+                    local visibleOptions = math.min(#options, maxVisibleOptions)
+                    local expandedHeight = 32 * (visibleOptions + 1)
+                    local totalContentHeight = 32 * (#options + 1)
+                    DrpFrame.CanvasSize = UDim2.new(0, 0, 0, totalContentHeight)
+                MainDrop.LayoutOrder = 0
+                MainDrop.ZIndex = 2
+                DrpFrame.ZIndex = 1
+                for i, btn in pairs(optionButtons) do
+                    btn.LayoutOrder = i + 1
+                    btn.ZIndex = 1
+                end
+                    ts:Create(DrpFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+                        Size = UDim2.new(0, 134, 0, expandedHeight)
+                    }):Play()
+                else
+                    for _, btn in pairs(optionButtons) do
+                        btn.Visible = false
+                    end
+                    DrpFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+                    ts:Create(DrpFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+                        Size = UDim2.new(0, 134, 0, 32)
+                    }):Play()
+                end
+            end)
+            return {
+                Frame = DropFM,
+                GetSelected = function() return selectedOption end,
+                SetSelected = function(option)
+                    if table.find(options, option) then
+                        selectedOption = option
+                        MainDrop.Text = selectedOption
+                        if callback then
+                            task.spawn(function() callback(option) end)
+                        end
+                    end
+                end
+            }
+        end
+        function ALFun:NewInput(Name, placeholder, callback)
+            local TBoxFM = Instance.new("Frame")
+            local TextLabel_2 = Instance.new("TextLabel")
+            local TabBtnFrame_3 = Instance.new("Frame")
+            local UICorner_8 = Instance.new("UICorner")
+            local UIStroke_5 = Instance.new("UIStroke")
+            local TextBox = Instance.new("TextBox")
+            TBoxFM.Name = "TBoxFM"
+            TBoxFM.Parent = ScrollingFrame
+            TBoxFM.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            TBoxFM.BackgroundTransparency = 1.000
+            TBoxFM.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            TBoxFM.BorderSizePixel = 0
+            TBoxFM.Size = UDim2.new(1, 0, -0.00994035788, 49)
+            TextLabel_2.Parent = TBoxFM
+            TextLabel_2.AnchorPoint = Vector2.new(0, 0.5)
+            TextLabel_2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            TextLabel_2.BackgroundTransparency = 1.000
+            TextLabel_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            TextLabel_2.BorderSizePixel = 0
+            TextLabel_2.Position = UDim2.new(0.0140000004, 0, 0.5, 0)
+            TextLabel_2.Size = UDim2.new(0, 190, 0, 39)
+            TextLabel_2.Font = Enum.Font.Gotham
+            TextLabel_2.Text = Name
+            TextLabel_2.TextColor3 = Color3.fromRGB(167, 167, 167)
+            TextLabel_2.TextSize = 13.000
+            TextLabel_2.TextWrapped = true
+            TextLabel_2.TextXAlignment = Enum.TextXAlignment.Left
+            TabBtnFrame_3.Name = "TabBtnFrame"
+            TabBtnFrame_3.Parent = TBoxFM
+            TabBtnFrame_3.AnchorPoint = Vector2.new(0, 0.5)
+            TabBtnFrame_3.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+            TabBtnFrame_3.BackgroundTransparency = 0.850
+            TabBtnFrame_3.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            TabBtnFrame_3.BorderSizePixel = 0
+            TabBtnFrame_3.ClipsDescendants = true
+            TabBtnFrame_3.Position = UDim2.new(0.581143498, 0, 0.47945565, 0)
+            TabBtnFrame_3.Size = UDim2.new(0, 134, 0, 32)
+            UICorner_8.Parent = TabBtnFrame_3
+            UIStroke_5.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+            UIStroke_5.Color = Color3.fromRGB(39, 39, 39)
+            UIStroke_5.Parent = TabBtnFrame_3
+            TextBox.Parent = TabBtnFrame_3
+            TextBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            TextBox.BackgroundTransparency = 1.000
+            TextBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
+            TextBox.BorderSizePixel = 0
+            TextBox.Position = UDim2.new(0.0540539175, 0, 0, 0)
+            TextBox.Size = UDim2.new(0, 123, 0, 32)
+            TextBox.FontFace = Font.fromId(12187365977)
+            TextBox.PlaceholderText = placeholder
+            TextBox.Text = ""
+            TextBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+            TextBox.TextSize = 14.000
+            TextBox.TextXAlignment = Enum.TextXAlignment.Left
+            TextBox.FocusLost:Connect(function() 
+                local sound = Instance.new("Sound")
+                sound.SoundId = "rbxassetid://6176359187"
+                sound.Volume = 0.3
+                sound.Parent = game.CoreGui
+                sound:Play()
+                game:GetService("Debris"):AddItem(sound, 2)
+                task.spawn(function() callback(TextBox.text) end)
+            end)
+        end
+        return ALFun
+    end
+    return ALTabs
+end
+local lpm = game.Players.LocalPlayer:GetMouse()
+function WorldToScreen(Object)
+    local ObjectVector = workspace.CurrentCamera:WorldToScreenPoint(Object.Position)
+    return Vector2.new(ObjectVector.X, ObjectVector.Y)
+end
+function MousePositionToVector2()
+    return Vector2.new(lpm.X, lpm.Y)
+end
+function GetClosestPlayerFromCursor()
+    local found = nil
+    local ClosestDistance = math.huge
+    for i, v in pairs(game.Players:GetPlayers()) do
+        if v ~= game.Players.LocalPlayer and v.Character and v.Character:FindFirstChildOfClass("Humanoid") then
+            for k, x in pairs(v.Character:GetChildren()) do
+                if string.find(x.Name, "Torso") then
+                    local Distance = (WorldToScreen(x) - MousePositionToVector2()).Magnitude
+                    if Distance < ClosestDistance then
+                        ClosestDistance = Distance
+                        found = v
+                    end
+                end
+            end
+        end
+    end
+    return found
+end
+local MovementUtils = {}
+local function ping()
+    local s = Instance.new("Sound")
+    s.SoundId = "rbxassetid://6176359187"
+    s.Volume  = 0.5
+    s.Parent  = game.CoreGui
+    game:GetService("Debris"):AddItem(s, 1)
+end
+local function currentCharacter()
+    local p = game.Players.LocalPlayer
+    return p.Character or p.CharacterAdded:Wait()
+end
+local flyConn, flyVelocity
+function MovementUtils.enableFly(speed)
+    ping()
+    speed = speed or 100
+    local char = currentCharacter()
+    local root = char:WaitForChild("HumanoidRootPart")
+    if flyVelocity then flyVelocity:Destroy() end
+    if flyConn then flyConn:Disconnect() end
+    flyVelocity           = Instance.new("BodyVelocity")
+    flyVelocity.Name      = "FlyVelocity"
+    flyVelocity.MaxForce  = Vector3.new(1e9, 1e9, 1e9)
+    flyVelocity.Parent    = root
+    flyConn = game:GetService("RunService").Heartbeat:Connect(function()
+        if not flyVelocity or not root.Parent then
+            MovementUtils.disableFly()
+            return
+        end
+        local dir = Vector3.zero
+        if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.W) then dir = dir + workspace.CurrentCamera.CFrame.LookVector end
+        if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.S) then dir = dir - workspace.CurrentCamera.CFrame.LookVector end
+        if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.A) then dir = dir - workspace.CurrentCamera.CFrame.RightVector end
+        if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.D) then dir = dir + workspace.CurrentCamera.CFrame.RightVector end
+        if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.Space) then dir = dir + Vector3.new(0, 1, 0) end
+        if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.LeftControl) then dir = dir - Vector3.new(0, 1, 0) end
+        flyVelocity.Velocity = (dir.Magnitude > 0 and dir.Unit * speed) or Vector3.zero
+    end)
+end
+function MovementUtils.disableFly()
+    if flyConn then flyConn:Disconnect() flyConn = nil end
+    if flyVelocity then flyVelocity:Destroy() flyVelocity = nil end
+end
+local noclipConn
+function MovementUtils.enableNoclip()
+    ping()
+    if noclipConn then return end
+    noclipConn = game:GetService("RunService").Stepped:Connect(function()
+        local char = game.Players.LocalPlayer.Character
+        if not char then return end
+        for _, part in ipairs(char:GetDescendants()) do
+            if part:IsA("BasePart") then part.CanCollide = false end
+        end
+    end)
+end
+function MovementUtils.disableNoclip()
+    if noclipConn then noclipConn:Disconnect() noclipConn = nil end
+end
+function MovementUtils.setWalkSpeed(speed)
+    local char = currentCharacter()
+    local humanoid = char:FindFirstChildOfClass("Humanoid")
+    if humanoid then humanoid.WalkSpeed = speed end
+end
+local bhopConn
+local defaultWalk = 16
+function MovementUtils.enableBhop()
+    ping()
+    local char = currentCharacter()
+    local hum  = char:WaitForChild("Humanoid")
+    hum.WalkSpeed = 75
+    local function jumpLoop(h)
+        bhopConn = game:GetService("RunService").RenderStepped:Connect(function()
+            if h.FloorMaterial ~= Enum.Material.Air then
+                h.Jump = true
+            end
+        end)
+    end
+    jumpLoop(hum)
+    game.Players.LocalPlayer.CharacterAdded:Connect(function(c)
+        local h = c:WaitForChild("Humanoid")
+        h.WalkSpeed = 80
+        jumpLoop(h)
+    end)
+end
+function MovementUtils.disableBhop()
+    if bhopConn then bhopConn:Disconnect() bhopConn = nil end
+    MovementUtils.setWalkSpeed(defaultWalk)
+end
+local aimConn
+local aimRange      = 60
+local aimSmoothness = 0.1
+local function closestTarget(range)
+    local best, dist = nil, range
+    for _, p in ipairs(game.Players:GetPlayers()) do
+        if p ~= game.Players.LocalPlayer and p.Character then
+            local hum = p.Character:FindFirstChildOfClass("Humanoid")
+            local root = p.Character:FindFirstChild("HumanoidRootPart")
+            if hum and hum.Health > 0 and root then
+                local screenPos, onScreen = workspace.CurrentCamera:WorldToViewportPoint(root.Position)
+                if onScreen then
+                    local mousePos    = game:GetService("UserInputService"):GetMouseLocation()
+                    local delta       = (Vector2.new(screenPos.X, screenPos.Y) - Vector2.new(mousePos.X, mousePos.Y)).Magnitude
+                    if delta < dist then
+                        dist = delta
+                        best = root
+                    end
+                end
+            end
+        end
+    end
+    return best
+end
+local function lerpCFrame(from, to, alpha)
+    local look = from.LookVector:Lerp((to.Position - from.Position).Unit, alpha)
+    return CFrame.new(from.Position, from.Position + look)
+end
+function MovementUtils.enableSmoothAim(range, smoothness)
+    ping()
+    aimRange      = range      or aimRange
+    aimSmoothness = smoothness or aimSmoothness
+    if aimConn then aimConn:Disconnect() end
+    aimConn = game:GetService("RunService").RenderStepped:Connect(function()
+        local target = closestTarget(aimRange)
+        if target then
+            workspace.CurrentCamera.CFrame = lerpCFrame(workspace.CurrentCamera.CFrame, target.CFrame, aimSmoothness)
+        end
+    end)
+end
+function MovementUtils.disableSmoothAim()
+    if aimConn then aimConn:Disconnect() aimConn = nil end
+end
+local orbitConn
+local orbitRadius  = 2
+local orbitSpeed   = math.pi * 2
+local function nearestPlayer()
+    local char  = currentCharacter()
+    local root  = char:WaitForChild("HumanoidRootPart")
+    local best, dist = nil, math.huge
+    for _, p in ipairs(game.Players:GetPlayers()) do
+        if p ~= game.Players.LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+            local d = (root.Position - p.Character.HumanoidRootPart.Position).Magnitude
+            if d < dist then dist = d best = p end
+        end
+    end
+    return best
+end
+function MovementUtils.enableOrbit(radius)
+    ping()
+    orbitRadius = radius or orbitRadius
+    local char  = currentCharacter()
+    local root  = char:WaitForChild("HumanoidRootPart")
+    local theta = 0
+    if orbitConn then orbitConn:Disconnect() end
+    orbitConn = game:GetService("RunService").RenderStepped:Connect(function(dt)
+        local targetPlayer = nearestPlayer()
+        if not targetPlayer then return end
+        local targetRoot = targetPlayer.Character:FindFirstChild("HumanoidRootPart")
+        if not targetRoot then return end
+        theta = (theta + orbitSpeed * dt) % (2 * math.pi)
+        local offset = Vector3.new(math.cos(theta) * orbitRadius, 0, math.sin(theta) * orbitRadius)
+        root.CFrame = CFrame.new(targetRoot.Position + offset, targetRoot.Position)
+    end)
+end
+function MovementUtils.disableOrbit()
+    if orbitConn then orbitConn:Disconnect() orbitConn = nil end
+end
+local orbitEveryoneConn
+local orbitEveryoneRadius = 10
+local orbitEveryoneSpeed = math.pi * 2
+function MovementUtils.enableOrbitEveryone(radius)
+    ping()
+    orbitEveryoneRadius = radius or orbitEveryoneRadius
+    local char = currentCharacter()
+    local root = char:WaitForChild("HumanoidRootPart")
+    local elapsed = 0
+    local currentIndex = 1
+    local playerList = {}
+    local function updatePlayerList()
+        playerList = {}
+        for _, p in ipairs(game.Players:GetPlayers()) do
+            if p ~= game.Players.LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                table.insert(playerList, p)
+            end
+        end
+    end
+    updatePlayerList()
+    if orbitEveryoneConn then orbitEveryoneConn:Disconnect() end
+    orbitEveryoneConn = game:GetService("RunService").RenderStepped:Connect(function(dt)
+        if #playerList == 0 then return end
+        elapsed = elapsed + dt
+        if elapsed >= 3 then
+            elapsed = 0
+            currentIndex = currentIndex + 1
+            if currentIndex > #playerList then
+                updatePlayerList()
+                currentIndex = 1
+            end
+        end
+        local targetPlayer = playerList[currentIndex]
+        if not targetPlayer or not targetPlayer.Character or not targetPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            updatePlayerList()
+            return
+        end
+        local targetRoot = targetPlayer.Character.HumanoidRootPart
+        local angle = orbitEveryoneSpeed * elapsed
+        local offset = Vector3.new(math.cos(angle) * orbitEveryoneRadius, 0, math.sin(angle) * orbitEveryoneRadius)
+        root.CFrame = CFrame.new(targetRoot.Position + offset)
+        local targetPosition
+        if targetPlayer.Character:FindFirstChild("Head") then
+            targetPosition = targetPlayer.Character.Head.Position
+        else
+            targetPosition = targetRoot.Position + Vector3.new(0, 2, 0)
+        end
+        workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position, targetPosition)
+    end)
+end
+function MovementUtils.disableOrbitEveryone()
+    if orbitEveryoneConn then orbitEveryoneConn:Disconnect() orbitEveryoneConn = nil end
+end
+local espEnabled = false
+local espHighlights = {}
+local function refreshEsp()
+    for player, hl in pairs(espHighlights) do
+        if not player.Character or player.Character:FindFirstChildOfClass("Humanoid").Health <= 0 then
+            if hl then hl:Destroy() end
+            espHighlights[player] = nil
+        end
+    end
+    for _, p in ipairs(game.Players:GetPlayers()) do
+        if p ~= game.Players.LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+            if not espHighlights[p] then
+                local h = Instance.new("Highlight")
+                h.FillColor           = Color3.new(1, 0, 0)
+                h.FillTransparency    = 0.5
+                h.OutlineColor        = Color3.new(1, 1, 1)
+                h.OutlineTransparency = 0
+                h.Adornee             = p.Character
+                h.Parent              = game.CoreGui
+                espHighlights[p]      = h
+            else
+                espHighlights[p].Adornee = p.Character
+            end
+        end
+    end
+end
+game:GetService("RunService").Heartbeat:Connect(function()
+    if espEnabled then
+        refreshEsp()
+    end
+end)
+function MovementUtils.enableEsp()
+    ping()
+    espEnabled = true
+    refreshEsp()
+end
+function MovementUtils.disableEsp()
+    espEnabled = false
+    for _, h in pairs(espHighlights) do
+        if h then h:Destroy() end
+    end
+    espHighlights = {}
+end
+function MovementUtils.disableTextures()
+    ping()
+    for _, inst in ipairs(workspace:GetDescendants()) do
+        if inst:IsA("Texture") or inst:IsA("Decal") then
+            inst:Destroy()
+        end
+    end
+end
+game.Players.LocalPlayer.CharacterAdded:Connect(function()
+    MovementUtils.disableFly()
+    MovementUtils.disableNoclip()
+    MovementUtils.disableBhop()
+end)
+local window = AlwaysLose:ALWindow()
+local tab1 = window:NewTab('movement', 'http://www.roblox.com/asset/?id=16783424686')
+local tab2 = window:NewTab('combat', 'http://www.roblox.com/asset/?id=16783424686')
+local tab3 = window:NewTab('visual', 'http://www.roblox.com/asset/?id=16783424686')
+local tab4 = window:NewTab('target', 'http://www.roblox.com/asset/?id=16783424686')
+wait(0.5)
+window:TextNotif("welcome to <font color=\"#FF005D\">always</font>lose", 3)
+local Players = game.Players
+local lp = game:GetService("Players").LocalPlayer
+local rs = game:GetService("RunService")
+local lpm = lp:GetMouse()
+local Camera = workspace.CurrentCamera
+local aimbot_con
+local esptbl = {}
+local drwtbl = {}
+function DrawBox(plr)
+    local Box = Drawing.new("Quad")
+    table.insert(drwtbl, Box)
+    Box.Visible = false
+    Box.PointA = Vector2.new(0, 0)
+    Box.PointB = Vector2.new(0, 0)
+    Box.PointC = Vector2.new(0, 0)
+    Box.PointD = Vector2.new(0, 0)
+    Box.Color = Color3.fromRGB(255, 255, 255)
+    Box.Thickness = 1
+    Box.Transparency = 1
+    local function Update()
+        local c
+        c = game:GetService("RunService").RenderStepped:Connect(function()
+            if plr.Character ~= nil and plr.Character:FindFirstChildOfClass("Humanoid") ~= nil and plr.Character.PrimaryPart ~= nil and plr.Character:FindFirstChildOfClass("Humanoid").Health > 0 then
+                local pos, vis = Camera:WorldToViewportPoint(plr.Character.PrimaryPart.Position)
+                if vis then 
+                    local points = {}
+                    local c = 0
+                    for _,v in pairs(plr.Character:GetChildren()) do
+                        if v:IsA("BasePart") then
+                            c = c + 1
+                            local p, vis = Camera:WorldToViewportPoint(v.Position)
+                            if v == plr.Character.PrimaryPart then
+                                p, vis = Camera:WorldToViewportPoint((v.CFrame * CFrame.new(0, 0, -v.Size.Z)).p)
+                            elseif v.Name == "Head" then
+                                p, vis = Camera:WorldToViewportPoint((v.CFrame * CFrame.new(0, v.Size.Y/2, v.Size.Z/1.25)).p)
+                            elseif string.match(v.Name, "Left") then
+                                p, vis = Camera:WorldToViewportPoint((v.CFrame * CFrame.new(-v.Size.X/2, 0, 0)).p)
+                            elseif string.match(v.Name, "Right") then
+                                p, vis = Camera:WorldToViewportPoint((v.CFrame * CFrame.new(v.Size.X/2, 0, 0)).p)
+                            end
+                            points[c] = {p, vis}
+                        end
+                    end
+                    local TopY = math.huge
+                    local DownY = -math.huge
+                    local LeftX = math.huge
+                    local RightX = -math.huge
+                    local Left
+                    local Right
+                    local Top
+                    local Bottom
+                    local closest = nil
+                    for _,v in pairs(points) do
+                        if v[2] == true then
+                            local p = v[1]
+                            if p.Y < TopY then
+                                Top = p
+                                TopY = p.Y
+                            end
+                            if p.Y > DownY then
+                                Bottom = p
+                                DownY = p.Y
+                            end
+                            if p.X > RightX then
+                                Right = p
+                                RightX = p.X
+                            end
+                            if p.X < LeftX then
+                                Left = p
+                                LeftX = p.X
+                            end
+                        end
+                    end
+                    if Left ~= nil and Right ~= nil and Top ~= nil and Bottom ~= nil then
+                        Box.PointA = Vector2.new(Right.X, Top.Y)
+                        Box.PointB = Vector2.new(Left.X, Top.Y)
+                        Box.PointC = Vector2.new(Left.X, Bottom.Y)
+                        Box.PointD = Vector2.new(Right.X, Bottom.Y)
+                        Box.Visible = true
+                    else 
+                        Box.Visible = false
+                    end
+                else 
+                    Box.Visible = false
+                end
+            else
+                Box.Visible = false
+                if game.Players:FindFirstChild(plr.Name) == nil then
+                    c:Disconnect()
+                end
+            end
+        end)
+        table.insert(esptbl, c)
+    end
+    coroutine.wrap(Update)()
+end
+function WorldToScreen(Object)
+    local ObjectVector = workspace.CurrentCamera:WorldToScreenPoint(Object.Position)
+    return Vector2.new(ObjectVector.X, ObjectVector.Y)
+end
+function MousePositionToVector2()
+    return Vector2.new(lpm.X, lpm.Y)
+end
+function GetClosestPlayerFromCursor()
+    local found = nil
+    local ClosestDistance = math.huge
+    for i, v in pairs(Players:GetPlayers()) do
+        if v ~= game.Players.LocalPlayer and v.Character and v.Character:FindFirstChildOfClass("Humanoid") then
+            for k, x in pairs(v.Character:GetChildren()) do
+                if string.find(x.Name, "Torso") then
+                    local Distance = (WorldToScreen(x) - MousePositionToVector2()).Magnitude
+                    if Distance < ClosestDistance then
+                        ClosestDistance = Distance
+                        found = v
+                    end
+                end
+            end
+        end
+    end
+    return found
+end
+function getPlayersByName(Name)
+    local Name,Len,Found = string.lower(Name),#Name,{}
+    for _,v in pairs(Players:GetPlayers()) do
+        if Name:sub(0,1) == '@' then
+            if string.sub(string.lower(v.Name),1,Len-1) == Name:sub(2) then
+                table.insert(Found,v)
+            end
+        else
+            if string.sub(string.lower(v.Name),1,Len) == Name or string.sub(string.lower(v.DisplayName),1,Len) == Name then
+                table.insert(Found,v)
+            end
+        end
+    end
+    return Found
+end
+function creatDot(position, time)
+    task.spawn(function()
+        local xpr = Instance.new("Part")
+        xpr.Transparency = 1
+        xpr.Parent = workspace
+        xpr.Anchored = true
+        xpr.CanCollide = false
+        local billboardGui = Instance.new("BillboardGui")
+        billboardGui.Size = UDim2.new(1, 0, 1, 0) 
+        billboardGui.Adornee = xpr
+        billboardGui.Parent = xpr
+        local UICorner = Instance.new('UICorner')
+        local circle = Instance.new("Frame")
+        UICorner.Parent = circle
+        UICorner.CornerRadius = UDim.new(111, 111)
+        circle.Size = UDim2.new(1, 0, 1, 0)
+        circle.BackgroundColor3 = Color3.fromRGB(255, 0, 93)
+        circle.BorderSizePixel = 0
+        circle.BackgroundTransparency = 0.5
+        circle.Parent = billboardGui
+        xpr.CFrame = CFrame.new(position)
+        wait(time)
+        xpr:Destroy()
+    end)
+end
+tab1:NewToggle('fly', function(val)
+    if val then
+        MovementUtils.enableFly(100)
+    else
+        MovementUtils.disableFly()
+    end
+end)
+tab1:NewToggle('noclip', function(val)
+    if val then
+        MovementUtils.enableNoclip()
+    else
+        MovementUtils.disableNoclip()
+    end
+end)
+tab1:NewToggle('auto bhop', function(val)
+    if val then
+        MovementUtils.enableBhop()
+    else
+        MovementUtils.disableBhop()
+    end
+end)
+tab1:NewToggle('orbit player', function(val)
+    if val then
+        MovementUtils.enableOrbit(8)
+    else
+        MovementUtils.disableOrbit()
+    end
+end)
+tab1:NewToggle('orbit everyone (aim at head)', function(val)
+    if val then
+        MovementUtils.enableOrbitEveryone(10)
+    else
+        MovementUtils.disableOrbitEveryone()
+    end
+end)
+tab1:NewInput('walk speed', '', function(val)
+    local speed = tonumber(val) or 16
+    MovementUtils.setWalkSpeed(speed)
+end)
+tab1:NewToggle('spin bot', function(val)
+    if val then
+        lp.Character.Humanoid.AutoRotate = false
+        local hrp = lp.Character.HumanoidRootPart
+        local velocity = Instance.new("AngularVelocity")
+        velocity.Attachment0 = hrp:FindFirstChild("RootAttachment")
+        velocity.MaxTorque = math.huge
+        velocity.AngularVelocity = Vector3.new(0, 90, 0)
+        velocity.Parent = hrp
+        velocity.Name = "Spin bot" 
+    else
+        local hrp = lp.Character.HumanoidRootPart
+        if hrp:FindFirstChild('Spin bot') then
+            hrp:FindFirstChild('Spin bot'):Destroy()
+            lp.Character:WaitForChild("Humanoid").AutoRotate = true
+        end
+    end
+end)
+local bhop
+tab1:NewToggle('bhop', function(val)
+    bhop = val
+    while bhop and task.wait() do
+        if lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart') and lp.Character:FindFirstChild('Humanoid') then
+            lp.Character.HumanoidRootPart.CFrame = lp.Character.HumanoidRootPart.CFrame + (lp.Character.Humanoid.MoveDirection * 5)
+        end
+    end
+end)
+local originalPosition = nil
+tab1:NewToggle('teleport to tactical shotgun', function(val)
+    if val then
+        if lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart') then
+            originalPosition = lp.Character.HumanoidRootPart.CFrame
+            window:TextNotif("saved current position", 1.5)
+            task.wait(0.2)
+            local targetPosition = Vector3.new(19.75, 64.40, -835.03)
+            lp.Character.HumanoidRootPart.CFrame = CFrame.new(targetPosition)
+            creatDot(targetPosition, 3)
+            window:TextNotif("teleported to tactical shotgun location", 1.5)
+            task.wait(2)
+            if originalPosition then
+                lp.Character.HumanoidRootPart.CFrame = originalPosition
+                creatDot(originalPosition.Position, 2)
+                window:TextNotif("returned to original position", 2)
+                originalPosition = nil
+            end
+        end
+        task.wait(0.1)
+    end
+end)
+local fxpos = nil
+tab1:NewToggle('teleport to mask', function(val)
+    if val then
+        if lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart') then
+            fxpos = lp.Character.HumanoidRootPart.CFrame
+            window:TextNotif("saved current position", 1.5)
+            task.wait(0.2)
+            local targetPosition = Vector3.new(34.28, 60.92, -830.64)
+            lp.Character.HumanoidRootPart.CFrame = CFrame.new(targetPosition)
+            creatDot(targetPosition, 3)
+            window:TextNotif("teleported to mask", 1.5)
+            task.wait(2)
+            if fxpos then
+                lp.Character.HumanoidRootPart.CFrame = fxpos
+                creatDot(fxpos.Position, 2)
+                window:TextNotif("returned", 2)
+                fxpos = nil 
+            end
+        end
+        task.wait(0.1)
+    end
+end)
+local armorOriginalPos = nil
+tab1:NewToggle('teleport to armor', function(val)
+    if val then
+        if lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart') then
+            armorOriginalPos = lp.Character.HumanoidRootPart.CFrame
+            window:TextNotif("saved current position", 1.5)
+            task.wait(0.2)
+            local targetPosition = Vector3.new(97.96, 61.16, -892.12)
+            lp.Character.HumanoidRootPart.CFrame = CFrame.new(targetPosition)
+            creatDot(targetPosition, 3)
+            window:TextNotif("teleported to armor location", 1.5)
+            task.wait(2)
+            if armorOriginalPos then
+                lp.Character.HumanoidRootPart.CFrame = armorOriginalPos
+                creatDot(armorOriginalPos.Position, 2)
+                window:TextNotif("returned to original position", 2)
+                armorOriginalPos = nil
+            end
+        end
+        task.wait(0.1)
+    end
+end)
+local g19OriginalPos = nil
+tab1:NewToggle('teleport to g19', function(val)
+    if val then
+        if lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart') then
+            g19OriginalPos = lp.Character.HumanoidRootPart.CFrame
+            window:TextNotif("saved current position", 1.5)
+            task.wait(0.2)
+            local targetPosition = Vector3.new(213.82, 61.70, -958.44)
+            lp.Character.HumanoidRootPart.CFrame = CFrame.new(targetPosition)
+            creatDot(targetPosition, 3)
+            window:TextNotif("teleported to g19 location", 1.5)
+            task.wait(2)
+            if g19OriginalPos then
+                lp.Character.HumanoidRootPart.CFrame = g19OriginalPos
+                creatDot(g19OriginalPos.Position, 2)
+                window:TextNotif("returned to original position", 2)
+                g19OriginalPos = nil
+            end
+        end
+        task.wait(0.1)
+    end
+end)
+local backupEnabled = false
+local backupConnection = nil
+local characterAddedConnection = nil
+local rapidTeleportEnabled = false
+local rapidTeleportConnection = nil
+local lastHealthValue = nil
+local isTeleporting = false
+local rapidOrbitEnabled = false
+local rapidOrbitConnection = nil
+local lastHealthForOrbit = nil
+local isOrbiting = false
+local attackerDetected = nil
+local function doBackupSequence()
+    task.spawn(function()
+        task.wait(3)
+        if not (lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart')) then
+            window:TextNotif("backup failed - character not ready", 2)
+            return
+        end
+        window:TextNotif("backup activated - collecting items", 2)
+        local spawnPos = lp.Character.HumanoidRootPart.CFrame
+        task.wait(1)
+        local shotgunPos = Vector3.new(19.75, 64.40, -835.03)
+        lp.Character.HumanoidRootPart.CFrame = CFrame.new(shotgunPos)
+        creatDot(shotgunPos, 3)
+        window:TextNotif("collected tactical shotgun", 1.5)
+        task.wait(2)
+        local maskPos = Vector3.new(34.28, 60.92, -830.64)
+        lp.Character.HumanoidRootPart.CFrame = CFrame.new(maskPos)
+        creatDot(maskPos, 3)
+        window:TextNotif("collected mask", 1.5)
+        task.wait(2)
+        local armorPos = Vector3.new(97.96, 61.16, -892.12)
+        lp.Character.HumanoidRootPart.CFrame = CFrame.new(armorPos)
+        creatDot(armorPos, 3)
+        window:TextNotif("collected armor", 1.5)
+        task.wait(2)
+        local g19Pos = Vector3.new(213.82, 61.70, -958.44)
+        lp.Character.HumanoidRootPart.CFrame = CFrame.new(g19Pos)
+        creatDot(g19Pos, 3)
+        window:TextNotif("collected g19", 1.5)
+        task.wait(2)
+        lp.Character.HumanoidRootPart.CFrame = spawnPos
+        creatDot(spawnPos.Position, 2)
+        window:TextNotif("returned to spawn - backup complete", 2)
+    end)
+end
+tab1:NewToggle('backup', function(val)
+    backupEnabled = val
+    if val then
+        characterAddedConnection = lp.CharacterAdded:Connect(function(character)
+            if backupEnabled then
+                window:TextNotif("respawn detected - starting backup sequence", 2)
+                doBackupSequence()
+            end
+        end)
+        window:TextNotif("backup system enabled - will auto-collect on respawn", 3)
+    else
+        if characterAddedConnection then
+            characterAddedConnection:Disconnect()
+            characterAddedConnection = nil
+        end
+        window:TextNotif("backup system disabled", 2)
+    end
+end)
+tab1:NewToggle('rapid teleport on damage', function(val)
+    rapidTeleportEnabled = val
+    if val then
+        if not (lp and lp.Character and lp.Character:FindFirstChild('Humanoid')) then
+            window:TextNotif("character not ready", 2)
+            rapidTeleportEnabled = false
+            return
+        end
+        lastHealthValue = lp.Character.Humanoid.Health
+        isTeleporting = false
+        local function doRapidTeleport(damagePos)
+            task.spawn(function()
+                isTeleporting = true
+                local safePos = Vector3.new(338.87, 140.02, -637.44)
+                for i = 1, 10 do
+                    lp.Character.HumanoidRootPart.CFrame = CFrame.new(safePos)
+                    task.wait(0.05)
+                    lp.Character.HumanoidRootPart.CFrame = damagePos
+                    task.wait(0.05)
+                end
+                isTeleporting = false
+                window:TextNotif("rapid teleport sequence completed", 2)
+            end)
+        end
+        rapidTeleportConnection = rs.Heartbeat:Connect(function()
+            if not rapidTeleportEnabled or isTeleporting then return end
+            if not (lp and lp.Character and lp.Character:FindFirstChild('Humanoid') and lp.Character:FindFirstChild('HumanoidRootPart')) then
+                return
+            end
+            local currentHealth = lp.Character.Humanoid.Health
+            if lastHealthValue and currentHealth < lastHealthValue and currentHealth > 0 then
+                local damagePosition = lp.Character.HumanoidRootPart.CFrame
+                window:TextNotif("damage detected! starting rapid teleport", 1)
+                doRapidTeleport(damagePosition)
+            end
+            lastHealthValue = currentHealth
+        end)
+        local charAddedConn
+        charAddedConn = lp.CharacterAdded:Connect(function(character)
+            if rapidTeleportEnabled then
+                task.wait(1)
+                if character:FindFirstChild('Humanoid') then
+                    lastHealthValue = character.Humanoid.Health
+                end
+            end
+        end)
+        window:TextNotif("rapid teleport on damage enabled", 2)
+    else
+        if rapidTeleportConnection then
+            rapidTeleportConnection:Disconnect()
+            rapidTeleportConnection = nil
+        end
+        lastHealthValue = nil
+        isTeleporting = false
+        window:TextNotif("rapid teleport on damage disabled", 2)
+    end
+end)
+tab1:NewToggle('rapid orbit attacker', function(val)
+    rapidOrbitEnabled = val
+    if val then
+        if not (lp and lp.Character and lp.Character:FindFirstChild('Humanoid')) then
+            window:TextNotif("character not ready", 2)
+            rapidOrbitEnabled = false
+            return
+        end
+        lastHealthForOrbit = lp.Character.Humanoid.Health
+        isOrbiting = false
+        attackerDetected = nil
+        local function detectAttacker()
+            local closestPlayer = nil
+            local closestDistance = math.huge
+            for _, player in pairs(Players:GetPlayers()) do
+                if player ~= lp and player.Character and player.Character:FindFirstChild('HumanoidRootPart') then
+                    local distance = (lp.Character.HumanoidRootPart.Position - player.Character.HumanoidRootPart.Position).Magnitude
+                    if distance < 100 and distance < closestDistance then
+                        closestDistance = distance
+                        closestPlayer = player
+                    end
+                end
+            end
+            return closestPlayer
+        end
+        local function doRapidOrbit(attacker)
+            task.spawn(function()
+                isOrbiting = true
+                local safePos = Vector3.new(338.87, 140.02, -637.44)
+                local orbitRadius = 10
+                local orbitSpeed = math.pi * 4
+                local orbitCount = 0
+                local theta = 0
+                lp.Character.HumanoidRootPart.CFrame = CFrame.new(safePos)
+                task.wait(0.1)
+                while orbitCount < 10 and isOrbiting and attacker.Character and attacker.Character:FindFirstChild('HumanoidRootPart') do
+                    theta = theta + orbitSpeed * 0.05
+                    local offset = Vector3.new(math.cos(theta) * orbitRadius, 0, math.sin(theta) * orbitRadius)
+                    local orbitPosition = attacker.Character.HumanoidRootPart.Position + offset
+                    lp.Character.HumanoidRootPart.CFrame = CFrame.new(orbitPosition)
+                    if attacker.Character:FindFirstChild('Humanoid') then
+                        local target_root = attacker.Character.HumanoidRootPart
+                        local target_humanoid = attacker.Character.Humanoid
+                        local cf = target_root.CFrame + (target_humanoid.MoveDirection * 2)
+                        workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position, cf.Position)
+                    end
+                    task.wait(0.05)
+                    if theta >= (orbitCount + 1) * math.pi * 2 then
+                        orbitCount = orbitCount + 1
+                    end
+                end
+                isOrbiting = false
+                window:TextNotif("rapid orbit + aimbot sequence completed", 2)
+            end)
+        end
+        rapidOrbitConnection = rs.Heartbeat:Connect(function()
+            if not rapidOrbitEnabled or isOrbiting then return end
+            if not (lp and lp.Character and lp.Character:FindFirstChild('Humanoid') and lp.Character:FindFirstChild('HumanoidRootPart')) then
+                return
+            end
+            local currentHealth = lp.Character.Humanoid.Health
+            if lastHealthForOrbit and currentHealth < lastHealthForOrbit and currentHealth > 0 then
+                local attacker = detectAttacker()
+                if attacker then
+                    attackerDetected = attacker
+                    window:TextNotif("attacker detected: " .. attacker.Name .. "! starting rapid orbit", 1)
+                    doRapidOrbit(attacker)
+                else
+                    window:TextNotif("damage detected but no attacker found nearby", 1)
+                end
+            end
+            lastHealthForOrbit = currentHealth
+        end)
+        local charAddedConn
+        charAddedConn = lp.CharacterAdded:Connect(function(character)
+            if rapidOrbitEnabled then
+                task.wait(1)
+                if character:FindFirstChild('Humanoid') then
+                    lastHealthForOrbit = character.Humanoid.Health
+                end
+            end
+        end)
+        window:TextNotif("rapid orbit attacker enabled", 2)
+    else
+        if rapidOrbitConnection then
+            rapidOrbitConnection:Disconnect()
+            rapidOrbitConnection = nil
+        end
+        lastHealthForOrbit = nil
+        isOrbiting = false
+        attackerDetected = nil
+        window:TextNotif("rapid orbit attacker disabled", 2)
+    end
+end)
+tab1:NewToggle('rejoin', function(val)
+    if val then
+        game:GetService('TeleportService'):Teleport(game.PlaceId, lp)
+    end
+end)
+tab1:NewToggle('serverhop', function(val)
+    if val then
+        local HttpService = game:GetService('HttpService')
+        local TeleportService = game:GetService('TeleportService')
+        local placeId = game.PlaceId
+        local success, response = pcall(function()
+            return HttpService:JSONDecode(game:HttpGet('https://games.roblox.com/v1/games/' .. placeId .. '/servers/Public?sortOrder=Asc&limit=100'))
+        end)
+        if success and response and response.data then
+            local servers = response.data
+            local validServers = {}
+            for _, server in pairs(servers) do
+                if server.playing < server.maxPlayers and server.id ~= game.JobId then
+                    table.insert(validServers, server)
+                end
+            end
+            if #validServers > 0 then
+                local randomServer = validServers[math.random(1, #validServers)]
+                TeleportService:TeleportToPlaceInstance(placeId, randomServer.id, lp)
+            else
+                TeleportService:Teleport(placeId, lp)
+            end
+        else
+            TeleportService:Teleport(placeId, lp)
+        end
+    end
+end)
+local target
+local target
+tab2:NewInput('target', 'username/display...', function(val)
+    target = getPlayersByName(val)[1]
+end)
+local tpcr
+tab2:NewToggle('shit on em', function(val)
+    tpcr = val
+    if tpcr then
+        workspace.CurrentCamera.CameraSubject = target.Character
+    end
+    while tpcr and task.wait() do
+        local u = math.random()
+        local v = math.random()
+        local theta = 2 * math.pi * u
+        local phi = math.acos(2 * v - 1)
+        local x = math.random(10,30) * math.sin(phi) * math.cos(theta)
+        local y = 7 * math.sin(phi) * math.sin(theta)
+        local z = math.random(10,30) * math.cos(phi)
+        local randomPosition = Vector3.new(x, y, z)
+        randomPosition = randomPosition + Vector3.new(0, 3.5, 0)
+        local newPosition = target.Character.HumanoidRootPart.Position + randomPosition
+        lp.Character:SetPrimaryPartCFrame(CFrame.new(newPosition))
+        creatDot(newPosition, 3)
+    end
+    if val == false then
+        workspace.CurrentCamera.CameraSubject = lp.Character
+    end
+end)
+local aimbot
+local targeted_aimbot
+local targeted_aimbot_con
+local aimbot_target_player = nil
+local targeted_aimbot_esp_box = nil
+local targeted_aimbot_esp_connection = nil
+function getTargetPlayer(targetName)
+    return getPlayersByName(targetName)[1]
+end
+function isValidTarget(player)
+    return player and 
+           player.Parent and 
+           player.Character and 
+           player.Character:FindFirstChild('HumanoidRootPart') and 
+           player.Character:FindFirstChild('Humanoid') and 
+           player.Character.Humanoid.Health > 0
+end
+tab2:NewToggle('smooth aim', function(val)
+    if val then
+        MovementUtils.enableSmoothAim(60, 0.1)
+    else
+        MovementUtils.disableSmoothAim()
+    end
+end)
+tab2:NewToggle('aimbot', function(val)
+    aimbot = val
+    if val then
+        aimbot_con = rs.RenderStepped:Connect(function()
+            if lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart') and lp.Character:FindFirstChild('Humanoid') then
+                local target = GetClosestPlayerFromCursor().Character
+                local cf = target.HumanoidRootPart.CFrame + (target.Humanoid.MoveDirection * 2) 
+                workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.p, cf.p)
+            end
+        end)
+    else
+        if aimbot_con ~= nil then
+            aimbot_con:Disconnect()
+            aimbot_con = nil
+        end
+    end
+end)
+tab2:NewToggle('targeted aimbot', function(val)
+    targeted_aimbot = val
+    if val then
+        if not aimbot_target_player then
+            window:TextNotif("no target set! use aimbot target input first", 3)
+            targeted_aimbot = false
+            return
+        end
+        if aimbot_target_player and isValidTarget(aimbot_target_player) then
+            targeted_aimbot_esp_box = Drawing.new("Quad")
+            targeted_aimbot_esp_box.Visible = false
+            targeted_aimbot_esp_box.PointA = Vector2.new(0, 0)
+            targeted_aimbot_esp_box.PointB = Vector2.new(0, 0)
+            targeted_aimbot_esp_box.PointC = Vector2.new(0, 0)
+            targeted_aimbot_esp_box.PointD = Vector2.new(0, 0)
+            targeted_aimbot_esp_box.Color = Color3.fromRGB(255, 0, 93)
+            targeted_aimbot_esp_box.Thickness = 2
+            targeted_aimbot_esp_box.Transparency = 1
+        end
+        targeted_aimbot_con = rs.RenderStepped:Connect(function()
+            if not (lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart')) then
+                return
+            end
+            if not isValidTarget(aimbot_target_player) then
+                local targetName = aimbot_target_player and aimbot_target_player.Name or ""
+                aimbot_target_player = getTargetPlayer(targetName)
+                if not isValidTarget(aimbot_target_player) then
+                    if targeted_aimbot_esp_box then
+                        targeted_aimbot_esp_box.Visible = false
+                    end
+                    return
+                end
+            end
+            local target_character = aimbot_target_player.Character
+            local target_root = target_character.HumanoidRootPart
+            local target_humanoid = target_character.Humanoid
+            if targeted_aimbot_esp_box and target_character then
+                local pos, vis = Camera:WorldToViewportPoint(target_root.Position)
+                if vis then 
+                    local points = {}
+                    local c = 0
+                    for _,v in pairs(target_character:GetChildren()) do
+                        if v:IsA("BasePart") then
+                            c = c + 1
+                            local p, vis = Camera:WorldToViewportPoint(v.Position)
+                            if v == target_character.PrimaryPart then
+                                p, vis = Camera:WorldToViewportPoint((v.CFrame * CFrame.new(0, 0, -v.Size.Z)).p)
+                            elseif v.Name == "Head" then
+                                p, vis = Camera:WorldToViewportPoint((v.CFrame * CFrame.new(0, v.Size.Y/2, v.Size.Z/1.25)).p)
+                            elseif string.match(v.Name, "Left") then
+                                p, vis = Camera:WorldToViewportPoint((v.CFrame * CFrame.new(-v.Size.X/2, 0, 0)).p)
+                            elseif string.match(v.Name, "Right") then
+                                p, vis = Camera:WorldToViewportPoint((v.CFrame * CFrame.new(v.Size.X/2, 0, 0)).p)
+                            end
+                            points[c] = {p, vis}
+                        end
+                    end
+                    local TopY = math.huge
+                    local DownY = -math.huge
+                    local LeftX = math.huge
+                    local RightX = -math.huge
+                    local Left
+                    local Right
+                    local Top
+                    local Bottom
+                    for _,v in pairs(points) do
+                        if v[2] == true then
+                            local p = v[1]
+                            if p.Y < TopY then
+                                Top = p
+                                TopY = p.Y
+                            end
+                            if p.Y > DownY then
+                                Bottom = p
+                                DownY = p.Y
+                            end
+                            if p.X > RightX then
+                                Right = p
+                                RightX = p.X
+                            end
+                            if p.X < LeftX then
+                                Left = p
+                                LeftX = p.X
+                            end
+                        end
+                    end
+                    if Left ~= nil and Right ~= nil and Top ~= nil and Bottom ~= nil then
+                        targeted_aimbot_esp_box.PointA = Vector2.new(Right.X, Top.Y)
+                        targeted_aimbot_esp_box.PointB = Vector2.new(Left.X, Top.Y)
+                        targeted_aimbot_esp_box.PointC = Vector2.new(Left.X, Bottom.Y)
+                        targeted_aimbot_esp_box.PointD = Vector2.new(Right.X, Bottom.Y)
+                        targeted_aimbot_esp_box.Visible = true
+                    else 
+                        targeted_aimbot_esp_box.Visible = false
+                    end
+                else 
+                    targeted_aimbot_esp_box.Visible = false
+                end
+            end
+            local cf = target_root.CFrame + (target_humanoid.MoveDirection * 2)
+            workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position, cf.Position)
+        end)
+        window:TextNotif("targeted aimbot + esp box enabled for: " .. (aimbot_target_player and aimbot_target_player.Name or "unknown"), 2)
+    else
+        if targeted_aimbot_con then
+            targeted_aimbot_con:Disconnect()
+            targeted_aimbot_con = nil
+        end
+        if targeted_aimbot_esp_box then
+            targeted_aimbot_esp_box:Destroy()
+            targeted_aimbot_esp_box = nil
+        end
+        window:TextNotif("targeted aimbot disabled", 2)
+    end
+end)
+tab2:NewInput('aimbot target', 'username/display...', function(val)
+    aimbot_target_player = getTargetPlayer(val)
+    if aimbot_target_player then
+        window:TextNotif("aimbot target set to: " .. aimbot_target_player.Name, 2)
+    elseif val == "" then
+        aimbot_target_player = nil
+        window:TextNotif("aimbot target cleared", 2)
+    else
+        window:TextNotif("player not found: " .. val, 2)
+    end
+end)
+local orbitAimEnabled = false
+local orbitAimConnection = nil
+local orbitAimTarget = nil
+local orbitRadius = 8
+local orbitSpeed = math.pi * 2
+local orbitTheta = 0
+tab2:NewInput('orbitplayeraim', 'username/display...', function(val)
+    if val == "" then
+        if orbitAimEnabled then
+            orbitAimEnabled = false
+            if orbitAimConnection then orbitAimConnection:Disconnect() orbitAimConnection = nil end
+            orbitAimTarget = nil
+            window:TextNotif("orbit player aim disabled", 2)
+        else
+            window:TextNotif("orbit player aim cleared", 2)
+        end
+        return
+    end
+    local targetPlayer = getTargetPlayer(val)
+    if targetPlayer then
+        orbitAimTarget = targetPlayer
+        orbitAimEnabled = true
+        orbitTheta = 0
+        if orbitAimConnection then orbitAimConnection:Disconnect() end
+        orbitAimConnection = rs.RenderStepped:Connect(function(dt)
+            if not orbitAimEnabled or not orbitAimTarget then return end
+            if not (lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart')) then return end
+            if not isValidTarget(orbitAimTarget) then
+                local targetName = orbitAimTarget.Name
+                orbitAimTarget = getTargetPlayer(targetName)
+                if not isValidTarget(orbitAimTarget) then return end
+            end
+            local targetRoot = orbitAimTarget.Character.HumanoidRootPart
+            local targetHumanoid = orbitAimTarget.Character.Humanoid
+            orbitTheta = (orbitTheta + orbitSpeed * dt) % (2 * math.pi)
+            local offset = Vector3.new(math.cos(orbitTheta) * orbitRadius, 0, math.sin(orbitTheta) * orbitRadius)
+            lp.Character.HumanoidRootPart.CFrame = CFrame.new(targetRoot.Position + offset, targetRoot.Position)
+            local cf = targetRoot.CFrame + (targetHumanoid.MoveDirection * 2)
+            workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.p, cf.p)
+        end)
+        window:TextNotif("orbit player aim enabled for: " .. targetPlayer.Name, 2)
+    else
+        window:TextNotif("player not found: " .. val, 2)
+    end
+end)
+tab3:NewToggle('player esp', function(val)
+    if val then
+        MovementUtils.enableEsp()
+    else
+        MovementUtils.disableEsp()
+    end
+end)
+tab3:NewToggle('remove textures', function(val)
+    if val then
+        MovementUtils.disableTextures()
+    end
+end)
+tab3:NewToggle('color correction', function(val)
+    if val then
+        local clrc = Instance.new('ColorCorrectionEffect', game.Lighting)
+        clrc.Name = 'ALCorrection'
+        clrc.Saturation = -0.8
+        clrc.TintColor = Color3.fromRGB(255, 220, 220)
+    else
+        local clrc = game.Lighting:FindFirstChild('ALCorrection')
+        if clrc then
+            clrc:Destroy()
+        end
+    end
+end)
+tab3:NewToggle('forcefield body', function(val)
+    if val then
+        for i,v in pairs(lp.Character:GetChildren()) do
+            if v:IsA('Part') then
+                v.Material = 'ForceField'
+                v.Color = Color3.fromRGB(109, 29, 29)
+            end
+        end
+    else
+        print('reset to disable forcefield body')
+    end
+end)
+tab3:NewToggle('chams', function(val)
+    if val == true then
+        for i,plr in pairs(game.Players:GetPlayers()) do
+            if plr ~= game.Players.LocalPlayer then
+                for x,v in pairs (plr.Character:GetChildren()) do
+                    if (v:IsA("BasePart")) then
+                        local a = Instance.new("BoxHandleAdornment")
+                        a.Name = 'ALESP'
+                        a.Color3 = Color3.fromRGB(200, 0, 93)
+                        a.Parent = workspace
+                        a.Adornee = v
+                        a.AlwaysOnTop = true
+                        a.ZIndex = 10
+                        a.Size = v.Size
+                        a.Transparency = 0.15
+                    end
+                end
+            end
+        end
+    else
+        for i,v in pairs(workspace:GetChildren()) do
+            if v.Name == 'ALESP' then
+                v:Destroy()
+            end
+        end
+    end
+end)
+local boxcon
+tab3:NewToggle('box esp', function(val)
+    if val == true then
+        for i, v in pairs(Players:GetPlayers()) do
+            if v.Name ~= lp.Name then 
+                DrawBox(v)
+            end
+        end
+        boxcon = Players.PlayerAdded:Connect(function(v)
+            DrawBox(v)
+        end)
+    else
+        if boxcon then
+            boxcon:Disconnect()
+        end
+        for i,v in pairs(drwtbl) do
+            v:Destroy()
+        end
+        for i,v in pairs(esptbl) do
+            v:Disconnect()
+        end
+    end
+end)
+local customFOV = nil
+local fovConnection = nil
+local fovEnabled = false
+local function maintainFOV()
+    if fovConnection then fovConnection:Disconnect() end
+    fovConnection = game:GetService("RunService").Heartbeat:Connect(function()
+        if customFOV and fovEnabled then
+            if workspace.CurrentCamera.FieldOfView ~= customFOV then
+                workspace.CurrentCamera.FieldOfView = customFOV
+            end
+        end
+    end)
+end
+tab3:NewToggle('custom fov', function(val)
+    fovEnabled = val
+    if val then
+        if customFOV then
+            workspace.CurrentCamera.FieldOfView = customFOV
+            maintainFOV()
+            window:TextNotif("custom fov enabled (" .. customFOV .. ")", 2)
+        else
+            window:TextNotif("set fov value first using input below", 2)
+            fovEnabled = false
+        end
+    else
+        if fovConnection then
+            fovConnection:Disconnect()
+            fovConnection = nil
+        end
+        workspace.CurrentCamera.FieldOfView = 70
+        window:TextNotif("custom fov disabled (reset to 70)", 2)
+    end
+end)
+tab3:NewInput('fov value', '', function(val)
+    local fov = tonumber(val)
+    if fov and fov > 0 and fov <= 120 then
+        customFOV = fov
+        if fovEnabled then
+            workspace.CurrentCamera.FieldOfView = fov
+            maintainFOV()
+            window:TextNotif("fov updated to " .. fov .. " (persistent)", 2)
+        else
+            window:TextNotif("fov value set to " .. fov .. " (enable toggle to apply)", 2)
+        end
+    else
+        window:TextNotif("invalid fov value (1-120)", 2)
+    end
+end)
+local function getAllPlayers()
+    local playerList = {}
+    for _, player in pairs(Players:GetPlayers()) do
+        if player ~= lp then
+            table.insert(playerList, player.Name)
+        end
+    end
+    if #playerList == 0 then
+        table.insert(playerList, "no players found")
+    end
+    return playerList
+end
+local selectedTargetPlayer = nil
+local viewPlayerEnabled = false
+local viewPlayerConnection = nil
+local flingPlayerEnabled = false
+local flingPlayerConnection = nil
+local bangPlayerEnabled = false
+local bangPlayerConnection = nil
+local bangTheta = 0
+tab4:NewDropdown("select target player", getAllPlayers(), function(selectedPlayer)
+    if selectedPlayer == "no players found" then
+        window:TextNotif("no players available to select", 2)
+        selectedTargetPlayer = nil
+    else
+        selectedTargetPlayer = getTargetPlayer(selectedPlayer)
+        if selectedTargetPlayer then
+            window:TextNotif("selected target: " .. selectedTargetPlayer.Name, 2)
+        else
+            window:TextNotif("player not found: " .. selectedPlayer, 2)
+            selectedTargetPlayer = nil
+        end
+    end
+end)
+
+local playerAddedConn = Players.PlayerAdded:Connect(function()
+    if tab4 and tab4.Dropdowns then
+        for _,dropdown in pairs(tab4.Dropdowns) do
+            if dropdown.Name == "select target player" then
+                dropdown:SetOptions(getAllPlayers())
+                break
+            end
+        end
+    end
+end)
+
+local playerRemovingConn = Players.PlayerRemoving:Connect(function()
+    if tab4 and tab4.Dropdowns then
+        for _,dropdown in pairs(tab4.Dropdowns) do
+            if dropdown.Name == "select target player" then
+                dropdown:SetOptions(getAllPlayers())
+                break
+            end
+        end
+    end
+end)
+
+game:GetService("RunService").Heartbeat:Connect(function()
+    if not tab4 or not tab4.Dropdowns then
+        playerAddedConn:Disconnect()
+        playerRemovingConn:Disconnect()
+    end
+end)
+tab4:NewToggle("view player", function(val)
+    viewPlayerEnabled = val
+    if val then
+        if not selectedTargetPlayer then
+            window:TextNotif("No target selected! Use dropdown first", 2)
+            viewPlayerEnabled = false
+            return
+        end
+        if not isValidTarget(selectedTargetPlayer) then
+            window:TextNotif("Target player not valid or not in game", 2)
+            viewPlayerEnabled = false
+            return
+        end
+        workspace.CurrentCamera.CameraSubject = selectedTargetPlayer.Character.Humanoid
+        window:TextNotif("Now viewing: " .. selectedTargetPlayer.Name, 2)
+        viewPlayerConnection = rs.Heartbeat:Connect(function()
+            if not viewPlayerEnabled then return end
+            if not isValidTarget(selectedTargetPlayer) then
+                local targetName = selectedTargetPlayer and selectedTargetPlayer.Name or ""
+                selectedTargetPlayer = getTargetPlayer(targetName)
+                return
+            end
+            if workspace.CurrentCamera.CameraSubject ~= selectedTargetPlayer.Character.Humanoid then
+                workspace.CurrentCamera.CameraSubject = selectedTargetPlayer.Character.Humanoid
+            end
+        end)
+    else
+        if viewPlayerConnection then
+            viewPlayerConnection:Disconnect()
+            viewPlayerConnection = nil
+        end
+        workspace.CurrentCamera.CameraSubject = lp.Character and lp.Character.Humanoid or nil
+        window:TextNotif("View player disabled", 2)
+    end
+end)
+tab4:NewToggle("teleport to player", function(val)
+    if val then
+        if not selectedTargetPlayer then
+            window:TextNotif("No target selected! Use dropdown first", 2)
+            return
+        end
+        if not isValidTarget(selectedTargetPlayer) then
+            window:TextNotif("Target player not valid or not in game", 2)
+            return
+        end
+        if not (lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart')) then
+            window:TextNotif("Your character not ready", 2)
+            return
+        end
+        local targetPosition = selectedTargetPlayer.Character.HumanoidRootPart.Position + Vector3.new(0, 0, 3)
+        lp.Character.HumanoidRootPart.CFrame = CFrame.new(targetPosition)
+        creatDot(targetPosition, 2)
+        window:TextNotif("Teleported to: " .. selectedTargetPlayer.Name, 2)
+    end
+end)
+tab4:NewToggle("fling player", function(val)
+    flingPlayerEnabled = val
+    if val then
+        if not selectedTargetPlayer then
+            window:TextNotif("No target selected! Use dropdown first", 2)
+            flingPlayerEnabled = false
+            return
+        end
+        if not isValidTarget(selectedTargetPlayer) then
+            window:TextNotif("Target player not valid or not in game", 2)
+            flingPlayerEnabled = false
+            return
+        end
+        if not (lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart')) then
+            window:TextNotif("Your character not ready", 2)
+            flingPlayerEnabled = false
+            return
+        end
+        window:TextNotif("Starting fling attack on: " .. selectedTargetPlayer.Name, 2)
+        window:TextNotif("Starting fling attack on: " .. selectedTargetPlayer.Name, 2)
+        task.spawn(function()
+            local RVelocity = nil
+            repeat
+                pcall(function()
+                    if not flingPlayerEnabled then return end
+                    if not isValidTarget(selectedTargetPlayer) then
+                        flingPlayerEnabled = false
+                        window:TextNotif("Target lost, fling disabled", 2)
+                        return
+                    end
+                    if not (lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart')) then
+                        return
+                    end
+                    local targetRoot = selectedTargetPlayer.Character.HumanoidRootPart
+                    local myRoot = lp.Character.HumanoidRootPart
+                    local teleportPosition = targetRoot.Position + Vector3.new(math.random(-2, 2), 0, math.random(-2, 2))
+                    myRoot.CFrame = CFrame.new(teleportPosition)
+                    RVelocity = targetRoot.Velocity
+                    targetRoot.Velocity = Vector3.new(math.random(-150,150),-25000,math.random(-150,150))
+                    rs.RenderStepped:wait()
+                    targetRoot.Velocity = RVelocity
+                end)
+                rs.Heartbeat:wait()
+            until not flingPlayerEnabled
+        end)
+    else
+        if flingPlayerConnection then
+            flingPlayerConnection:Disconnect()
+            flingPlayerConnection = nil
+        end
+        if lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart') then
+            local bodyVelocity = lp.Character.HumanoidRootPart:FindFirstChild("FlingVelocity")
+            if bodyVelocity then
+                bodyVelocity:Destroy()
+            end
+        end
+        window:TextNotif("Fling player disabled", 2)
+    end
+end)
+tab4:NewToggle("bang player", function(val)
+    bangPlayerEnabled = val
+    if val then
+        if not selectedTargetPlayer then
+            window:TextNotif("No target selected! Use dropdown first", 2)
+            bangPlayerEnabled = false
+            return
+        end
+        if not isValidTarget(selectedTargetPlayer) then
+            window:TextNotif("Target player not valid or not in game", 2)
+            bangPlayerEnabled = false
+            return
+        end
+        if not (lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart')) then
+            window:TextNotif("Your character not ready", 2)
+            bangPlayerEnabled = false
+            return
+        end
+        bangTheta = 0
+        window:TextNotif("Starting backshot simulation on: " .. selectedTargetPlayer.Name, 2)
+        bangPlayerConnection = rs.RenderStepped:Connect(function(dt)
+            if not bangPlayerEnabled then return end
+            if not isValidTarget(selectedTargetPlayer) then
+                bangPlayerEnabled = false
+                window:TextNotif("Target lost, bang disabled", 2)
+                return
+            end
+            if not (lp and lp.Character and lp.Character:FindFirstChild('HumanoidRootPart')) then
+                return
+            end
+            local targetRoot = selectedTargetPlayer.Character.HumanoidRootPart
+            bangTheta = bangTheta + dt * 20
+            local baseDistance = 4.0
+            local thrustDistance = math.sin(bangTheta) * 3.5
+            local currentDistance = baseDistance - thrustDistance
+            local behindOffset = targetRoot.CFrame.LookVector * -currentDistance
+            local sideOffset = targetRoot.CFrame.RightVector * math.sin(bangTheta * 0.3) * 0.2
+            local upDownOffset = Vector3.new(0, math.sin(bangTheta * 1.5) * 0.15, 0)
+            local bangPosition = targetRoot.Position + behindOffset + sideOffset + upDownOffset
+            local lookDirection = (targetRoot.Position - bangPosition).Unit
+            lp.Character.HumanoidRootPart.CFrame = CFrame.new(bangPosition, bangPosition + Vector3.new(lookDirection.X, 0, lookDirection.Z))
+        end)
+    else
+        if bangPlayerConnection then
+            bangPlayerConnection:Disconnect()
+            bangPlayerConnection = nil
+        end
+        bangTheta = 0
+        window:TextNotif("bang player disabled", 2)
+    end
+end)
+
